@@ -1,5 +1,8 @@
 const express = require('express');
 const app = express();
+const indexRouter = require('./routes/index');
+app.use('/', indexRouter);
+
 app.set('view engine', 'ejs');
 
 app.use(express.json());
@@ -25,4 +28,7 @@ app.post('/api/message', (req, res) => {
 
 app.listen(3000, () => {
   console.log('Server listening on port 3000');
+});
+app.use((err, req, res, next) => {
+  res.status(500).send('エラー発生');
 });
