@@ -1,11 +1,17 @@
 const express = require('express');
 const app = express();
 
+app.use(express.json());
+
 app.get('/', (req, res) => {
   res.send('Hello World!');
 });
 app.get('/about', (req, res) => {
   res.send('This is the about page');
+});
+app.post('/api/message', (req, res) => {
+  console.log(req.body);
+  res.json({ received: req.body });
 });
 
 app.listen(3000, () => {
