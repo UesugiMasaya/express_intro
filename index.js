@@ -8,6 +8,9 @@ app.use(express.static('public'));
 app.get('/', (req, res) => {
   res.render('index', { name: 'uesugi' });
 });
+app.get('/about', (req, res) => {
+  res.render('about', { name: 'uesugi' });
+});
 
 app.get('/', (req, res) => {
   res.send('Hello World!');
